@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pre-Workout Casero · Ficha Técnica</title>
+<style>
+  :root{
+    --bg:#0a0c10;
+    --bg2:#0f131a;
+    --card:#141a23;
+    --card2:#192230;
+    --line:#222c3a;
+    --line2:#2e3b4d;
+    --txt:#e7edf5;
+    --txt2:#9fb0c3;
+    --txt3:#6b7a8d;
+    --accent:#5eead4;
+    --accent2:#38bdf8;
+    --warn:#fb923c;
+    --danger:#f87171;
+    --ok:#4ade80;
+    /* categorías */
+    --c-pump:#34d399;
+    --c-focus:#a78bfa;
+    --c-energy:#fbbf24;
+    --c-perf:#38bdf8;
+    --radius:16px;
+    --radius-sm:10px;
+    --maxw:1120px;
+    font-synthesis:none;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:radial-gradient(1200px 700px at 50% -200px,#13202b 0%,var(--bg) 60%) fixed;
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding:0 16px 80px;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{line-height:1.2;letter-spacing:-.02em}
+  .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+
+  /* ---------- HEADER ---------- */
+  header{padding:38px 0 18px;text-align:center}
+  .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  header h1{font-size:clamp(28px,6vw,44px);margin:10px 0 6px;font-weight:800}
+  header p.sub{color:var(--txt2);max-width:620px;margin:0 auto;font-size:15px}
+
+  .stats{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+    margin:26px auto 0;max-width:760px;
+  }
+  @media(min-width:680px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:14px 12px;
+  }
+  .stat .v{font-size:20px;font-weight:800;color:var(--txt)}
+  .stat .l{font-size:11px;color:var(--txt3);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+
+  /* ---------- TOGGLE ---------- */
+  .toolbar{
+    position:sticky;top:0;z-index:30;
+    background:rgba(10,12,16,.82);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    margin:28px -16px 0;padding:12px 16px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .toggle{
+    display:inline-flex;background:var(--bg2);border:1px solid var(--line2);
+    border-radius:999px;padding:4px;gap:2px;
+  }
+  .toggle button{
+    border:0;background:transparent;color:var(--txt2);
+    font-size:13px;font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;
+    transition:.18s;white-space:nowrap;
+  }
+  .toggle button.active{background:linear-gradient(180deg,var(--accent),#2dd4bf);color:#06231f;box-shadow:0 2px 12px -2px var(--accent)}
+  .toolbar .ctx{font-size:12px;color:var(--txt3)}
+
+  /* ---------- SECTIONS ---------- */
+  section{margin-top:42px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+  .sec-head h2{font-size:22px;font-weight:800}
+  .sec-head .tag{font-size:12px;color:var(--txt3)}
+  .sec-desc{color:var(--txt2);font-size:14px;margin-bottom:18px;max-width:760px}
+
+  /* category group */
+  .group{margin-top:26px}
+  .group-title{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .group-title h3{font-size:15px;font-weight:800;letter-spacing:.01em}
+  .group-title .cnt{font-size:12px;color:var(--txt3);margin-left:auto}
+
+  .cards{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:560px){.cards{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:920px){.cards{grid-template-columns:repeat(3,1fr)}}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;cursor:pointer;position:relative;overflow:hidden;
+    transition:transform .15s ease,border-color .15s ease,background .15s ease;
+    text-align:left;width:100%;color:inherit;font:inherit;
+  }
+  .card:hover{transform:translateY(-2px);border-color:var(--line2);background:var(--card2)}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .card .stripe{position:absolute;left:0;top:0;bottom:0;width:4px}
+  .card .name{font-size:16px;font-weight:800;padding-left:6px}
+  .card .role{font-size:12.5px;color:var(--txt2);margin:4px 0 14px;padding-left:6px;min-height:34px}
+  .card .dose{display:flex;align-items:baseline;gap:8px;padding-left:6px}
+  .card .dose .num{font-size:24px;font-weight:800;font-family:ui-monospace,monospace}
+  .card .dose .unit{font-size:13px;color:var(--txt2);font-weight:600}
+  .card .more{position:absolute;right:14px;bottom:14px;font-size:11px;color:var(--txt3);display:flex;align-items:center;gap:4px}
+  .badge{
+    display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
+    padding:3px 8px;border-radius:999px;margin-left:6px;vertical-align:middle;
+  }
+
+  /* ---------- TABLE ---------- */
+  .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:13.5px}
+  thead th{
+    text-align:left;padding:14px 14px;background:var(--bg2);color:var(--txt2);
+    font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:800;
+    border-bottom:1px solid var(--line2);position:sticky;top:0;
+  }
+  thead th.mine{color:var(--accent)}
+  tbody td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  tbody td:first-child{font-weight:700;color:var(--txt)}
+  td.mine{color:var(--txt);font-weight:700;background:rgba(94,234,212,.05)}
+  .num-cell{font-family:ui-monospace,monospace}
+  .muted{color:var(--txt3)}
+  .flag{font-size:11px;color:var(--warn)}
+
+  /* ---------- PERSONAS ---------- */
+  .persona-grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:820px){.persona-grid{grid-template-columns:1fr 1fr}}
+  .persona{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .persona h3{font-size:18px;font-weight:800}
+  .persona .who{font-size:13px;color:var(--accent2);margin:2px 0 14px;font-weight:600}
+  .persona dl{display:grid;gap:10px}
+  .persona dt{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--txt3);font-weight:800}
+  .persona dd{font-size:13.5px;color:var(--txt2)}
+  .vcheck{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;margin-right:6px}
+  .v-ok{background:rgba(74,222,128,.14);color:var(--ok)}
+  .v-no{background:rgba(251,146,60,.14);color:var(--warn)}
+
+  /* ---------- INFO BLOCKS ---------- */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .panel + .panel{margin-top:14px}
+  .panel h3{font-size:16px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .panel ul,.panel ol{padding-left:20px;color:var(--txt2);font-size:14px}
+  .panel li{margin:7px 0}
+  .panel li strong{color:var(--txt)}
+  .steps{counter-reset:s;list-style:none;padding-left:0}
+  .steps li{position:relative;padding-left:38px;margin:12px 0}
+  .steps li::before{
+    counter-increment:s;content:counter(s);
+    position:absolute;left:0;top:-2px;width:26px;height:26px;border-radius:50%;
+    background:var(--card2);border:1px solid var(--line2);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;font-family:monospace;
+  }
+  .callout{border-left:3px solid var(--warn);background:rgba(251,146,60,.06);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13.5px;color:var(--txt2);margin:14px 0}
+  .callout.danger{border-color:var(--danger);background:rgba(248,113,113,.06)}
+  .callout.info{border-color:var(--accent2);background:rgba(56,189,248,.06)}
+  .callout strong{color:var(--txt)}
+
+  .warn-list{display:grid;gap:10px}
+  .warn-item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--danger);border-radius:8px;padding:12px 14px;font-size:13.5px;color:var(--txt2)}
+  .warn-item .ic{flex:0 0 auto;font-size:16px}
+
+  /* ---------- SOURCES ---------- */
+  .src-list{font-size:13px;color:var(--txt2);columns:1}
+  @media(min-width:760px){.src-list{columns:2;column-gap:32px}}
+  .src-list li{margin:8px 0;break-inside:avoid}
+
+  footer{margin-top:54px;padding-top:22px;border-top:1px solid var(--line);color:var(--txt3);font-size:12px;text-align:center}
+
+  /* ---------- MODAL ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(4,6,9,.72);backdrop-filter:blur(4px);
+    z-index:100;display:none;align-items:flex-end;justify-content:center;padding:0;
+  }
+  .overlay.open{display:flex}
+  @media(min-width:640px){.overlay{align-items:center;padding:24px}}
+  .modal{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line2);border-radius:18px 18px 0 0;
+    width:100%;max-width:660px;max-height:92vh;overflow-y:auto;
+    box-shadow:0 -10px 60px rgba(0,0,0,.6);
+    animation:slideUp .22s ease;
+  }
+  @media(min-width:640px){.modal{border-radius:18px;animation:pop .18s ease}}
+  @keyframes slideUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+  @keyframes pop{from{transform:scale(.97);opacity:.4}to{transform:none;opacity:1}}
+  .modal-head{
+    position:sticky;top:0;background:var(--card2);padding:20px 22px 14px;
+    border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+  }
+  .modal-head h3{font-size:20px;font-weight:800}
+  .modal-head .mdose{font-size:13px;color:var(--txt2);margin-top:4px}
+  .modal-head .mdose b{color:var(--accent);font-family:monospace;font-size:15px}
+  .closeb{flex:0 0 auto;width:34px;height:34px;border-radius:9px;border:1px solid var(--line2);background:var(--bg2);color:var(--txt2);font-size:18px;cursor:pointer;line-height:1}
+  .closeb:hover{color:var(--txt);border-color:var(--txt3)}
+  .modal-body{padding:18px 22px 28px}
+  .field{margin:16px 0}
+  .field:first-child{margin-top:4px}
+  .field .flabel{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);font-weight:800;margin-bottom:5px}
+  .field .ftext{font-size:14px;color:var(--txt2)}
+  .field .ftext b{color:var(--txt)}
+  .compare-box{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;gap:18px;flex-wrap:wrap;margin-top:4px}
+  .compare-box div{font-size:13px}
+  .compare-box .ck{color:var(--txt3);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+  .compare-box .cv{font-size:16px;font-weight:800;font-family:monospace;color:var(--txt)}
+  body.locked{overflow:hidden}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">Ficha técnica · Suplementación</div>
+    <h1>Pre-Workout Casero</h1>
+    <p class="sub">Documentación de mi fórmula casera de pre-entreno. Pulsá cualquier ingrediente para ver evidencia, dosis y precauciones. Toda afirmación no verificable está marcada como tal.</p>
+    <div class="stats">
+      <div class="stat"><div class="v">37</div><div class="l">Scoops</div></div>
+      <div class="stat"><div class="v">9</div><div class="l">Ingredientes activos</div></div>
+      <div class="stat"><div class="v">13.375 g</div><div class="l">Peso por scoop</div></div>
+      <div class="stat"><div class="v">494.875 g</div><div class="l">Peso total</div></div>
+    </div>
+  </header>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="toggle" role="tablist" aria-label="Unidad de dosis">
+      <button id="btn-scoop" class="active" onclick="setMode('scoop')" role="tab" aria-selected="true">Por scoop</button>
+      <button id="btn-total" onclick="setMode('total')" role="tab" aria-selected="false">Total</button>
+    </div>
+    <div class="ctx" id="ctx-label">Mostrando cantidad <b style="color:var(--accent)">por 1 scoop</b></div>
+  </div>
+
+  <!-- COMPOSICIÓN -->
+  <section id="composicion">
+    <div class="sec-head">
+      <h2>Composición</h2>
+      <span class="tag">agrupada por efecto · clic para detalle</span>
+    </div>
+    <p class="sec-desc">Cada tarjeta es interactiva. Las dosis cambian según el toggle (por scoop / total). Los grupos reflejan la función principal del ingrediente dentro de la fórmula.</p>
+    <div id="groups"></div>
+  </section>
+
+  <!-- TABLA COMPARATIVA -->
+  <section id="comparativa">
+    <div class="sec-head">
+      <h2>Comparativa</h2>
+      <span class="tag">solo ingredientes presentes en mi fórmula</span>
+    </div>
+    <p class="sec-desc">Frente a dos referencias comerciales: <a href="https://gorillamind.com/products/gorilla-mode" target="_blank" rel="noopener">Gorilla Mode</a> (Gorilla Mind) y <a href="https://thexhemist.com/products/lithium-2-0" target="_blank" rel="noopener">Lithium 2.0</a> (The Xhemist). Se excluyen ingredientes de Gorilla o Lithium que yo no uso (creatina, sal, Nitrosigine, Zynamite, elevATP, S7, Astragin, teobromina, electrolitos, vitaminas B, etc.).</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Ingrediente</th>
+            <th class="mine">Mi pre-workout</th>
+            <th>Gorilla Mode</th>
+            <th>Lithium 2.0</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Fuente de Citrulina</td>
+            <td class="mine num-cell">4 g L-Citrulina</td>
+            <td class="num-cell">5 g L-Citrulina</td>
+            <td class="num-cell">6.75 g Citrulline Malate 2:1 → ~4.5 g citrulina</td>
+          </tr>
+          <tr>
+            <td>Glycerol powder</td>
+            <td class="mine num-cell">2 g GlycoPump 65%</td>
+            <td class="num-cell">2 g HydroPrime 65%</td>
+            <td class="num-cell">1 g HydroPrime 65%</td>
+          </tr>
+          <tr>
+            <td>Glicerol real aprox.</td>
+            <td class="mine num-cell">~1.3 g</td>
+            <td class="num-cell">~1.3 g</td>
+            <td class="num-cell">~650 mg</td>
+          </tr>
+          <tr>
+            <td>TMG / Betaína</td>
+            <td class="mine num-cell">2 g</td>
+            <td class="num-cell">2 g</td>
+            <td class="num-cell muted">—</td>
+          </tr>
+          <tr>
+            <td>L-Tirosina</td>
+            <td class="mine num-cell">2 g</td>
+            <td class="num-cell">2.5 g</td>
+            <td class="num-cell">1 g</td>
+          </tr>
+          <tr>
+            <td>Taurina</td>
+            <td class="mine num-cell">1 g</td>
+            <td class="num-cell muted">—</td>
+            <td class="num-cell">1 g</td>
+          </tr>
+          <tr>
+            <td>L-Ornitina HCl</td>
+            <td class="mine num-cell">1 g</td>
+            <td class="num-cell muted">—</td>
+            <td class="num-cell">250 mg</td>
+          </tr>
+          <tr>
+            <td>Ácido Málico</td>
+            <td class="mine num-cell">1 g</td>
+            <td class="num-cell">1.5 g</td>
+            <td class="num-cell">~2.25 g <span class="muted">(del Citrulline Malate 2:1)</span></td>
+          </tr>
+          <tr>
+            <td>Alpha-GPC activo</td>
+            <td class="mine num-cell">200 mg <span class="muted">(99%)</span></td>
+            <td class="num-cell">~200 mg <span class="muted">(400 mg al 50%)</span></td>
+            <td class="num-cell">~150 mg <span class="muted">(300 mg al 50%)</span></td>
+          </tr>
+          <tr>
+            <td>Cafeína anhidra</td>
+            <td class="mine num-cell">175 mg</td>
+            <td class="num-cell">200 mg</td>
+            <td class="num-cell">175 mg</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sec-desc" style="margin-top:12px;font-size:12.5px">
+      Lithium 2.0 declara 6.750 mg de <b>Citrulline Malate</b>; con el ratio estándar <b>2:1</b> equivale a ≈4.500 mg de citrulina + ≈2.250 mg de ácido málico. Gorilla Mode usa la cifra de su dosis máxima (2 scoops ≈ etiqueta full dose). Alpha-GPC «activo» = miligramos de Alpha-GPC reales tras descontar el % de concentración del material.
+    </p>
+  </section>
+
+  <!-- ADVERTENCIAS -->
+  <section id="advertencias">
+    <div class="sec-head">
+      <h2>Advertencias</h2>
+      <span class="tag">léelo antes de tomar</span>
+    </div>
+    <div class="callout danger" style="margin-top:0">
+      <strong>Esto no es consejo médico.</strong> Es documentación personal de una fórmula casera. La elaboración casera de suplementos conlleva riesgo de error de dosificación. Consultá a un médico ante cualquier duda, especialmente si tomás medicación.
+    </div>
+    <div class="warn-list">
+      <div class="warn-item"><span class="ic">⚠️</span><div><strong>Estimulantes:</strong> contiene <b>cafeína</b> (175 mg). No la mezcles con otros pre-entrenos, quemagrasas, energéticas u otras fuentes de cafeína.</div></div>
+      <div class="warn-item"><span class="ic">🧠</span><div><strong>Alpha-GPC:</strong> no combinar con fármacos colinérgicos o anticolinérgicos. Si aparece cefalea, suele deberse a exceso de colina total.</div></div>
+      <div class="warn-item"><span class="ic">❤️</span><div><strong>Evitar si tenés:</strong> hipertensión, problemas cardíacos, arritmias, medicación psiquiátrica, o sensibilidad conocida a estimulantes.</div></div>
+      <div class="warn-item"><span class="ic">😴</span><div><strong>Sueño:</strong> no tomar tarde si la cafeína te afecta el descanso (vida media ~5 h, variable por genética).</div></div>
+      <div class="warn-item"><span class="ic">🔁</span><div><strong>Uso diario:</strong> evaluá tu tolerancia a los estimulantes antes de usarlo a diario. Consultá a un médico si tenés dudas.</div></div>
+    </div>
+  </section>
+
+  <!-- FUENTES -->
+  <section id="fuentes">
+    <div class="sec-head">
+      <h2>Fuentes y referencias</h2>
+      <span class="tag">evidencia y etiquetas</span>
+    </div>
+    <p class="sec-desc">Evidencia de ingredientes basada en literatura revisada por pares y bases de datos de referencia (Examine.com, PubMed/PMC, posiciones de la ISSN). Datos de producto e identidad verificados en las páginas oficiales y entrevistas citadas.</p>
+    <ul class="src-list">
+      <li>Lithium 2.0 — etiqueta oficial: <a href="https://thexhemist.com/products/lithium-2-0" target="_blank" rel="noopener">thexhemist.com</a></li>
+      <li>Gorilla Mode — producto oficial: <a href="https://gorillamind.com/products/gorilla-mode" target="_blank" rel="noopener">gorillamind.com</a></li>
+      <li>Review de Gorilla Mode por Derek: <a href="https://moreplatesmoredates.com/gorilla-mode-preworkout-review/" target="_blank" rel="noopener">moreplatesmoredates.com</a></li>
+      <li>Ella / Scientific Snitch: <a href="https://www.instagram.com/scientificsnitch/" target="_blank" rel="noopener">@scientificsnitch</a> · <a href="https://www.youtube.com/@Scientificsnitch" target="_blank" rel="noopener">YouTube</a> · podcast <a href="https://podcasts.apple.com/us/podcast/ella-parungao-scientific-snitch-do-you-really-need/id1542786071?i=1000702843651" target="_blank" rel="noopener">"Ella Parungao" (Mind Muscle Connection #581)</a></li>
+      <li>Citrulina y rendimiento: Bailey et&nbsp;al. 2015 (J Appl Physiol); Pérez-Guisado &amp; Jakeman 2010 (citrulina malato 8&nbsp;g); <a href="https://examine.com/supplements/citrulline/" target="_blank" rel="noopener">Examine: Citrulline</a></li>
+      <li>Glicerol / hiperhidratación: van Rosendal et&nbsp;al. 2010 (Sports Med); <a href="https://examine.com/supplements/glycerol/" target="_blank" rel="noopener">Examine: Glycerol</a> (retirado de la lista WADA en 2018)</li>
+      <li>Betaína / TMG: Cholewa et&nbsp;al.; Trepanowski 2011; <a href="https://examine.com/supplements/betaine/" target="_blank" rel="noopener">Examine: Betaine</a></li>
+      <li>L-Tirosina y estrés/cognición: Jongkees et&nbsp;al. 2015 (review); <a href="https://examine.com/supplements/l-tyrosine/" target="_blank" rel="noopener">Examine: L-Tyrosine</a></li>
+      <li>Alpha-GPC y fuerza: Ziegenfuss et&nbsp;al. 2008; <a href="https://examine.com/supplements/alpha-gpc/" target="_blank" rel="noopener">Examine: Alpha-GPC</a></li>
+      <li>Cafeína (ergogénico): Guest et&nbsp;al. 2021 — ISSN Position Stand (JISSN); <a href="https://examine.com/supplements/caffeine/" target="_blank" rel="noopener">Examine: Caffeine</a></li>
+      <li>Taurina y rendimiento: Kurtz et&nbsp;al. 2021 (meta-análisis); <a href="https://examine.com/supplements/taurine/" target="_blank" rel="noopener">Examine: Taurine</a></li>
+      <li>L-Ornitina / amonio-fatiga: Sugino et&nbsp;al. 2008; <a href="https://examine.com/supplements/ornithine/" target="_blank" rel="noopener">Examine: Ornithine</a></li>
+      <li>Multi-ingrediente pre-entreno (seguridad): Harty et&nbsp;al. 2018 — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6083567/" target="_blank" rel="noopener">JISSN / PMC6083567</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    Documento generado para uso personal · Lo no comprobable está marcado como <b>no verificado</b> / <b>declarado</b>.<br>
+    No es consejo médico ni recomendación de consumo. Archivo HTML autocontenido — funciona offline.
+  </footer>
+
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div class="modal-head">
+      <div>
+        <h3 id="m-title">—</h3>
+        <div class="mdose" id="m-dose">—</div>
+      </div>
+      <button class="closeb" onclick="closeModal()" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="modal-body" id="m-body"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DATOS DE LA FÓRMULA  (fácil de editar)
+   amt = cantidad por scoop, en mg (unidad base interna)
+   ============================================================ */
+const CATS = {
+  pump:   {label:"Pump · Flujo sanguíneo · Volumización", color:"var(--c-pump)",   badge:"Pump"},
+  focus:  {label:"Focus · Drive cognitivo",                color:"var(--c-focus)",  badge:"Focus"},
+  energy: {label:"Energía · Estimulación",                 color:"var(--c-energy)", badge:"Energy"},
+  perf:   {label:"Rendimiento · Hidratación · Fatiga",     color:"var(--c-perf)",   badge:"Perf"}
+};
+
+// helper de formato: recibe mg, devuelve string legible
+function fmt(mg){
+  if(mg>=1000){ const g=mg/1000; return {num:(Number.isInteger(g)?g:(+g.toFixed(3)).toString()), unit:"g"}; }
+  if(mg<1){ return {num:(+(mg*1000).toFixed(1)).toString(), unit:"mcg"}; }
+  return {num:(+mg.toFixed(3)).toString(), unit:"mg"};
+}
+
+const ING = [
+  {
+    id:"citrulina", cat:"pump", name:"L-Citrulina", role:"Vasodilatación y pump vía óxido nítrico",
+    perScoop:4000,
+    detail:{
+      que:"Aminoácido no esencial. Precursor de L-arginina más eficiente que la propia arginina por vía oral, ya que evita gran parte del metabolismo de primer paso intestinal/hepático.",
+      objetivo:"Maximizar el <b>pump</b> y el flujo sanguíneo al músculo durante el entreno; soportar mejor series largas.",
+      mecanismo:"Citrulina → arginina → <b>óxido nítrico (NO)</b> vía NOS → vasodilatación. También participa en el ciclo de la urea, ayudando a eliminar amonio (fatiga).",
+      evidencia:"Evidencia moderada. Bailey 2015 mostró mejoras en cinética de O₂ y tolerancia al ejercicio con ~6&nbsp;g de L-citrulina. La citrulina malato a 8&nbsp;g (Pérez-Guisado 2010) aumentó repeticiones y redujo dolor muscular. Resultados algo heterogéneos.",
+      dosis:"<b>L-citrulina: 3–6 g</b>. <b>Citrulina malato: 6–8 g</b> (relación 2:1). Tomar ~40–60 min antes.",
+      uso:"4 g de L-citrulina pura — dentro del rango eficaz (3–6 g). Al ser citrulina pura (no malato) rinde más citrulina por gramo que un malato.",
+      adversos:"Generalmente bien tolerada. Posibles molestias GI leves a dosis altas. Puede bajar levemente la presión arterial.",
+      precauciones:"Precaución si tomás antihipertensivos, nitratos o fármacos para la disfunción eréctil (efecto aditivo sobre NO/presión).",
+      practico:"Es el caballo de batalla del pump. La forma pura evita la incógnita del ratio de los malatos comerciales."
+    }
+  },
+  {
+    id:"glycopump", cat:"pump", name:"GlycoPump 65%", role:"Hiperhidratación celular (glicerol)",
+    perScoop:2000, extra:"≈1.3 g de glicerol real",
+    detail:{
+      que:"Polvo de <b>glicerol</b> estabilizado al 65% (glicerol real ≈ 65% del peso ⇒ 2&nbsp;g de producto ≈ 1.3&nbsp;g de glicerol). Equivalente funcional a HydroPrime/GlycerPump.",
+      objetivo:"<b>Volumización celular e hiperhidratación</b>: atraer y retener agua en el músculo para un pump más “lleno” y mejor termorregulación/resistencia.",
+      mecanismo:"El glicerol es osmóticamente activo: aumenta la osmolalidad plasmática y la retención de fluidos, expandiendo el volumen de agua corporal e intracelular.",
+      evidencia:"Buena para <b>hiperhidratación</b> (van Rosendal 2010). Sobre rendimiento de fuerza/pump la evidencia es indirecta pero el mecanismo de retención de agua está bien establecido. Estuvo en la lista WADA como expansor de plasma hasta <b>2018</b> (ya no está prohibido).",
+      dosis:"Glicerol real efectivo: ~1–2&nbsp;g (formas en polvo modernas). Beber agua abundante con él.",
+      uso:"2 g de GlycoPump 65% ≈ 1.3 g de glicerol real, dentro del rango efectivo (~1–2 g de glicerol).",
+      adversos:"Posibles náuseas, hinchazón o cefalea si se toma con poca agua o en exceso.",
+      precauciones:"Muy <b>higroscópico</b>: se apelmaza con la humedad; conservar en bote hermético. Tomar con suficiente líquido.",
+      practico:"El multiplicador del pump cuando se combina con citrulina. Conservación hermética obligatoria."
+    }
+  },
+  {
+    id:"betaina", cat:"pump", name:"TMG / Betaína Anhidra", role:"Osmolito y donante de metilo",
+    perScoop:2000,
+    detail:{
+      que:"<b>Trimetilglicina (TMG)</b>, también llamada betaína anhidra. Es a la vez un <b>osmolito</b> celular y un <b>donante de grupos metilo</b>.",
+      objetivo:"Apoyar la hidratación celular (sinergia con glicerol/citrulina) y, potencialmente, el rendimiento de fuerza/potencia.",
+      mecanismo:"Como osmolito protege a la célula del estrés osmótico y favorece su hidratación. Como donante de metilo participa en la remetilación de homocisteína a metionina (vía SAMe → síntesis de creatina).",
+      evidencia:"Mixta-positiva. Varios estudios (revisados por Cholewa, Trepanowski) muestran mejoras pequeñas en potencia/volumen de trabajo con <b>2.5 g/día</b>; otros no. Señal modesta pero plausible.",
+      dosis:"<b>2.5 g/día</b> es la dosis más estudiada (a veces dividida). Efecto acumulativo con uso continuado.",
+      uso:"2 g por scoop — algo por debajo de los 2.5 g de los estudios, pero en la misma zona.",
+      adversos:"Bien tolerada. Posible olor corporal “a pescado” en personas sensibles (raro a estas dosis). Molestias GI ocasionales.",
+      precauciones:"Puede afectar perfiles lipídicos en algunos estudios; relevante solo con uso crónico alto.",
+      practico:"Barata y con buen perfil de seguridad. Su beneficio depende de la constancia, no de una sola toma."
+    }
+  },
+  {
+    id:"tirosina", cat:"focus", name:"L-Tirosina", role:"Precursor de catecolaminas (foco bajo estrés)",
+    perScoop:2000,
+    detail:{
+      que:"Aminoácido precursor de <b>dopamina, noradrenalina y adrenalina</b> (catecolaminas).",
+      objetivo:"Sostener el <b>foco mental y el “drive”</b> bajo el estrés agudo del entrenamiento, reponiendo el sustrato para sintetizar catecolaminas.",
+      mecanismo:"L-Tirosina → L-DOPA → dopamina → noradrenalina/adrenalina. Bajo estrés intenso el cuerpo agota catecolaminas; aportar el precursor ayuda a mantener la disponibilidad.",
+      evidencia:"La señal más sólida es para <b>cognición bajo estrés agudo</b> (frío, ruido, fatiga, multitarea) — revisión de Jongkees 2015. <b>No</b> mejora el rendimiento cognitivo en reposo ni es un estimulante por sí mismo.",
+      dosis:"<b>500–2000 mg</b> agudos pre-entreno; en protocolos de estrés se han usado 100–150 mg/kg.",
+      uso:"2 g por scoop — extremo alto del rango habitual (500–2000 mg).",
+      adversos:"Muy bien tolerada. Molestias GI leves poco frecuentes.",
+      precauciones:"Cuidado con <b>IMAO</b> y con medicación tiroidea (es precursora de hormonas tiroideas). Evitar en melanoma sin consejo médico.",
+      practico:"No “sientes” la tirosina como la cafeína; su papel es de apoyo, evitando el bajón de foco en sesiones duras."
+    }
+  },
+  {
+    id:"alphagpc", cat:"focus", name:"Alpha-GPC 99%", role:"Precursor de acetilcolina · conexión mente-músculo",
+    perScoop:200, note:"99% — 200 mg de Alpha-GPC reales",
+    detail:{
+      que:"<b>Alfa-glicerilfosforilcolina</b>: fuente de colina altamente biodisponible que cruza la barrera hematoencefálica. Al 99% de pureza, 200 mg de material = ~200 mg de Alpha-GPC activo.",
+      objetivo:"Mejorar la <b>conexión mente-músculo</b>, el foco y, potencialmente, la <b>producción de fuerza/potencia</b>.",
+      mecanismo:"Aporta colina → síntesis de <b>acetilcolina</b>, el neurotransmisor de la unión neuromuscular y de circuitos de atención. Más acetilcolina ⇒ mejor activación muscular y alerta.",
+      evidencia:"Prometedora pero limitada. Ziegenfuss 2008 reportó aumentos en pico de fuerza con 600 mg. Otros estudios sugieren mejoras en potencia. Evidencia cognitiva más fuerte en contextos clínicos que en sanos.",
+      dosis:"<b>300–600 mg</b> pre-entreno para rendimiento (la mayoría de estudios usan 300–600 mg).",
+      uso:"200 mg de Alpha-GPC <b>real</b> (material al 99%). Está por debajo de las dosis de los estudios de fuerza (300–600 mg), pero con buen perfil de seguridad.",
+      adversos:"Posible cefalea, náusea o irritabilidad. A dosis muy altas/crónicas se ha señalado en estudios observacionales una posible asociación cardiovascular (datos no concluyentes).",
+      precauciones:"No combinar con fármacos colinérgicos/anticolinérgicos. Si aparece cefalea, suele ser exceso de colina total. <b>Muy higroscópico:</b> conservar en bote hermético.",
+      practico:"Es el aporte colinérgico de la fórmula (foco y conexión mente-músculo). A 200 mg estás algo por debajo de las dosis de los estudios de fuerza, pero con muy buen perfil de seguridad."
+    }
+  },
+  {
+    id:"cafeina", cat:"energy", name:"Cafeína Anhidra", role:"Estimulante · energía y rendimiento",
+    perScoop:175,
+    detail:{
+      que:"Estimulante del sistema nervioso central, <b>antagonista de los receptores de adenosina</b>. Forma anhidra = pura, de absorción rápida y consistente.",
+      objetivo:"Energía, alerta, reducción de la percepción de esfuerzo y mejora del rendimiento de fuerza y resistencia.",
+      mecanismo:"Bloquea la adenosina (que induce somnolencia), aumenta dopamina/noradrenalina, baja la percepción de fatiga y dolor, y mejora el reclutamiento muscular.",
+      evidencia:"<b>Muy sólida</b> — de los ergogénicos mejor documentados. ISSN Position Stand (Guest 2021): mejoras fiables en resistencia, fuerza y potencia.",
+      dosis:"<b>3–6 mg/kg</b> ~45–60 min antes. Para ~70 kg ⇒ 210–420 mg. 175 mg es una dosis <b>moderada/conservadora</b> apta para sensibilidad media-baja.",
+      uso:"175 mg/scoop — dosis moderada. Permite subir a 2 scoops (350 mg) sin pasarse para quien tolere más.",
+      adversos:"Nerviosismo, taquicardia, ansiedad, insomnio, subida de presión, molestias GI; rebote/cefalea por abstinencia.",
+      precauciones:"No mezclar con otras fuentes de cafeína. Evitar tarde. Cuidado con hipertensión, arritmias o ansiedad. Límite general ≤400 mg/día en adultos sanos.",
+      practico:"Dosis deliberadamente moderada para poder escalar y para que el “stim” no tape el resto de la fórmula."
+    }
+  },
+  {
+    id:"taurina", cat:"perf", name:"Taurina", role:"Antioxidante, osmolito y anti-fatiga",
+    perScoop:1000,
+    detail:{
+      que:"Aminoácido condicionalmente esencial (no se incorpora a proteínas). Actúa como <b>osmolito, antioxidante y modulador del calcio</b> en el músculo.",
+      objetivo:"Apoyo a la <b>resistencia y la hidratación celular</b>, y mitigación de la fatiga; buen acompañante de la cafeína.",
+      mecanismo:"Regula el manejo del calcio en la fibra muscular (acoplamiento excitación-contracción), tiene acción antioxidante y osmótica, y modula la neurotransmisión.",
+      evidencia:"Meta-análisis (Kurtz 2021) sugiere pequeñas mejoras en rendimiento de resistencia con ~1–6&nbsp;g. Efecto modesto pero consistente; perfil de seguridad muy bueno.",
+      dosis:"<b>1–3 g</b> pre-entreno (estudios hasta 6 g de forma puntual).",
+      uso:"1 g/scoop — extremo bajo del rango eficaz (1–3 g).",
+      adversos:"Muy segura; molestias GI raras a dosis altas.",
+      precauciones:"Sin interacciones relevantes a estas dosis.",
+      practico:"Barata, segura y sinérgica con la cafeína. Cumple su papel de “soporte” sin protagonismo."
+    }
+  },
+  {
+    id:"ornitina", cat:"perf", name:"L-Ornitina HCl", role:"Ciclo de la urea · fatiga por amonio",
+    perScoop:1000,
+    detail:{
+      que:"Aminoácido del <b>ciclo de la urea</b>, en forma de clorhidrato (HCl) para estabilidad y solubilidad.",
+      objetivo:"Reducir la <b>fatiga inducida por amonio</b> en ejercicio prolongado y, posiblemente, apoyar la recuperación.",
+      mecanismo:"Participa en el ciclo de la urea ayudando a <b>detoxificar el amonio</b> (subproducto del catabolismo proteico durante el ejercicio), que contribuye a la fatiga central y periférica.",
+      evidencia:"Limitada. Sugino 2008 reportó reducción de fatiga y menor relación amonio/eliminación con ornitina. Evidencia preliminar; no es un ergogénico de primera línea.",
+      dosis:"<b>2–6 g</b> en los estudios de fatiga (a veces más). Dosis menores tienen soporte más débil.",
+      uso:"1 g/scoop — <b>por debajo</b> de las dosis de los estudios (2–6 g).",
+      adversos:"Posibles molestias GI a dosis altas. Bien tolerada en general.",
+      precauciones:"Sin interacciones notables a esta dosis.",
+      practico:"Aporte modesto; a 1 g está por debajo del rango plenamente respaldado, pensado más como complemento del ciclo urea junto a la citrulina."
+    }
+  },
+  {
+    id:"malico", cat:"perf", name:"Ácido Málico", role:"Ciclo de Krebs · sabor/acidez",
+    perScoop:1000,
+    detail:{
+      que:"Ácido orgánico (intermediario del <b>ciclo de Krebs/ácido cítrico</b>). En suplementos suele aparecer ligado a otros compuestos (p.ej. citrulina malato).",
+      objetivo:"Teórico apoyo a la producción de energía aeróbica y, en la práctica, modular el <b>sabor (acidez)</b> y la solubilidad de la mezcla.",
+      mecanismo:"Como malato es un sustrato del ciclo de Krebs; la hipótesis es que “rellenar” intermediarios (anaplerosis) ayude a la generación de ATP. La traslación a rendimiento en humanos es débil.",
+      evidencia:"<b>Escasa como ingrediente aislado.</b> Casi toda la evidencia “de malato” proviene de la <b>citrulina malato</b>, donde es difícil separar el efecto de la citrulina del del malato.",
+      dosis:"No hay dosis ergogénica establecida de forma aislada. En fórmulas suele aparecer en cantidades de ~1–2 g.",
+      uso:"1 g/scoop como málico independiente (no ligado a citrulina malato).",
+      adversos:"Bien tolerado; a dosis altas puede dar acidez/molestia GI por su carácter ácido.",
+      precauciones:"Sin interacciones relevantes.",
+      practico:"Su mayor aporte real probablemente sea organoléptico (acidez/frescor) más que ergogénico. Honesto reconocerlo como el ingrediente con evidencia más floja de la fórmula."
+    }
+  }
+];
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const MODES = {
+  scoop: {mult:1,  label:"por 1 scoop"},
+  total: {mult:37, label:"total (37 scoops)"}
+};
+let MODE = "scoop";
+
+function doseValue(ing){ return ing.perScoop * MODES[MODE].mult; }
+
+function renderGroups(){
+  const order = ["pump","focus","energy","perf"];
+  const root = document.getElementById("groups");
+  root.innerHTML = "";
+  order.forEach(catKey=>{
+    const cat = CATS[catKey];
+    const items = ING.filter(i=>i.cat===catKey);
+    if(!items.length) return;
+    const g = document.createElement("div");
+    g.className = "group";
+    g.innerHTML = `
+      <div class="group-title">
+        <span class="dot" style="background:${cat.color}"></span>
+        <h3>${cat.label}</h3>
+        <span class="cnt">${items.length} ingrediente${items.length>1?'s':''}</span>
+      </div>
+      <div class="cards"></div>`;
+    const cards = g.querySelector(".cards");
+    items.forEach(ing=>{
+      const f = fmt(doseValue(ing));
+      const btn = document.createElement("button");
+      btn.className = "card";
+      btn.setAttribute("aria-label", `Ver detalle de ${ing.name}`);
+      btn.onclick = ()=>openModal(ing.id);
+      btn.innerHTML = `
+        <span class="stripe" style="background:${cat.color}"></span>
+        <div class="name">${ing.name}<span class="badge" style="background:${cat.color}22;color:${cat.color}">${cat.badge}</span></div>
+        <div class="role">${ing.role}</div>
+        <div class="dose"><span class="num">${f.num}</span><span class="unit">${f.unit}</span></div>
+        ${ing.extra?`<div style="font-size:11px;color:var(--txt3);padding-left:6px;margin-top:4px">${extraLabel(ing)}</div>`:''}
+        ${ing.note?`<div style="font-size:11px;color:var(--txt3);padding-left:6px;margin-top:4px">${ing.note}</div>`:''}
+        <span class="more">detalle →</span>`;
+      cards.appendChild(btn);
+    });
+    root.appendChild(g);
+  });
+}
+
+function extraLabel(ing){
+  // escala el "extra" de glicerol real según el modo (1.3 g/scoop)
+  if(ing.id==="glycopump"){
+    const g = 1.3 * MODES[MODE].mult;
+    const pre = MODE==="scoop" ? "" : "lote: ";
+    return pre + "≈" + (Number.isInteger(g)?g:(+g.toFixed(2))) + " g de glicerol real";
+  }
+  return ing.extra;
+}
+
+function setMode(m){
+  MODE = m;
+  ["scoop","total"].forEach(k=>{
+    const b = document.getElementById("btn-"+k);
+    b.classList.toggle("active", m===k);
+    b.setAttribute("aria-selected", m===k);
+  });
+  document.getElementById("ctx-label").innerHTML =
+    'Mostrando cantidad <b style="color:var(--accent)">' + MODES[m].label + '</b>';
+  renderGroups();
+}
+
+/* ---------- MODAL ---------- */
+function openModal(id){
+  const ing = ING.find(i=>i.id===id);
+  if(!ing) return;
+  const cat = CATS[ing.cat];
+  const fS = fmt(ing.perScoop), fT = fmt(ing.perScoop*37);
+  document.getElementById("m-title").innerHTML =
+    `${ing.name} <span class="badge" style="background:${cat.color}22;color:${cat.color}">${cat.badge}</span>`;
+  document.getElementById("m-dose").innerHTML =
+    `Por scoop: <b>${fS.num} ${fS.unit}</b> &nbsp;·&nbsp; Total: <b>${fT.num} ${fT.unit}</b>` +
+    (ing.note?` &nbsp;·&nbsp; <span style="color:var(--txt3)">${ing.note}</span>`:"");
+  const d = ing.detail;
+  document.getElementById("m-body").innerHTML = `
+    ${field("Qué es", d.que)}
+    ${field("Objetivo en la fórmula", d.objetivo)}
+    ${field("Mecanismo de acción", d.mecanismo)}
+    ${field("Evidencia científica", d.evidencia)}
+    ${field("Dosis habitual", d.dosis)}
+    <div class="field">
+      <div class="flabel">Comparación con mi dosis</div>
+      <div class="compare-box">
+        <div><div class="ck">Por scoop</div><div class="cv">${fS.num} ${fS.unit}</div></div>
+        <div><div class="ck">Total</div><div class="cv">${fT.num} ${fT.unit}</div></div>
+      </div>
+      <div class="ftext" style="margin-top:8px">${d.uso}</div>
+    </div>
+    ${field("Posibles efectos adversos", d.adversos)}
+    ${field("Precauciones", d.precauciones)}
+    ${field("Comentario práctico", d.practico)}
+  `;
+  const ov = document.getElementById("overlay");
+  ov.classList.add("open");
+  document.body.classList.add("locked");
+  ov.querySelector(".closeb").focus();
+}
+function field(label, text){
+  return `<div class="field"><div class="flabel">${label}</div><div class="ftext">${text}</div></div>`;
+}
+function closeModal(){
+  document.getElementById("overlay").classList.remove("open");
+  document.body.classList.remove("locked");
+}
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); });
+
+renderGroups();
+</script>
+</body>
+</html>
